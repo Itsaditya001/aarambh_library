@@ -1,0 +1,3560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Aarambh Library - Beginning Of Your Success. Itarhi, Buxar, Bihar."/>
+<title>Aarambh Library | Itarhi, Buxar</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<!-- jsPDF CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- EmailJS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+
+/* ============================================================
+   CSS VARIABLES — DARK (DEFAULT) & LIGHT THEMES
+============================================================ */
+:root {
+  --gold:       #c9a84c;
+  --gold2:      #f0c96b;
+  --dark:       #0a0a0f;
+  --dark2:      #111118;
+  --dark3:      #1a1a25;
+  --dark4:      #22222f;
+  --text:       #e8e8f0;
+  --text2:      #aaaacc;
+  --accent:     #4a90d9;
+  --card:       #181825;
+  --border:     #2a2a3a;
+  --success:    #2ecc71;
+  --danger:     #e74c3c;
+  --transition: all 0.3s ease;
+}
+
+[data-theme="light"] {
+  --dark:   #f0f0f8;
+  --dark2:  #e4e4f0;
+  --dark3:  #d8d8ec;
+  --dark4:  #cccce0;
+  --text:   #111118;
+  --text2:  #333355;
+  --card:   #ffffff;
+  --border: #b0b0cc;
+}
+
+/* ============================================================
+   GLOBAL RESET & BASE
+============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark2); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ============================================================
+   OVERLAY PAGES — ADMISSION, SUCCESS
+============================================================ */
+.overlay-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow-y: auto;
+  background: var(--dark);
+}
+.overlay-page.active {
+  display: block;
+}
+
+/* ── Overlay Header Bar ── */
+.adm-page-header {
+  background: rgba(10,10,15,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+[data-theme="light"] .adm-page-header {
+  background: rgba(240,240,248,0.97);
+}
+.adm-page-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .88rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.back-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.adm-page-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* ── Admission Page Body ── */
+.adm-page-body {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 5% 80px;
+}
+
+/* ── Student Info / Success Page ── */
+.info-page-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 30px 5% 80px;
+}
+.info-card {
+  background: var(--card);
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.info-card-header {
+  background: linear-gradient(135deg, #0a0a0f, #1a1a25);
+  border-bottom: 2px solid var(--gold);
+  padding: 28px 32px;
+  text-align: center;
+}
+[data-theme="light"] .info-card-header {
+  background: linear-gradient(135deg, #1a1a6a, #2a2a8a);
+}
+.info-card-header .lib-name {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+.info-card-header .reg-title {
+  font-size: .95rem;
+  color: var(--text2);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+.info-card-body {
+  padding: 28px 32px;
+}
+.info-row {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  gap: 12px;
+  align-items: flex-start;
+}
+.info-row:last-child {
+  border-bottom: none;
+}
+.info-label {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 165px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding-top: 1px;
+}
+.info-value {
+  font-size: .92rem;
+  color: var(--text);
+  font-weight: 500;
+  flex: 1;
+  line-height: 1.5;
+}
+.info-card-footer {
+  background: rgba(201,168,76,.07);
+  border-top: 1px solid var(--border);
+  padding: 20px 32px;
+  text-align: center;
+}
+.info-card-footer .success-line {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 6px;
+}
+.info-card-footer .query-line {
+  font-size: .85rem;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.screenshot-note {
+  background: rgba(74,144,217,.1);
+  border: 1px solid rgba(74,144,217,.3);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .88rem;
+  color: var(--text2);
+}
+.screenshot-note i {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+.info-action-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.btn-download {
+  flex: 1;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: .9rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201,168,76,.4);
+}
+.btn-home-redirect {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 13px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: .9rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-home-redirect:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(10,10,15,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+}
+[data-theme="light"] nav {
+  background: rgba(240,240,248,0.97);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #000;
+  flex-shrink: 0;
+}
+.logo-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.logo-text {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+[data-theme="light"] .logo-text {
+  color: #8a6200;
+  font-weight: 900;
+}
+.logo-sub {
+  font-size: .58rem;
+  color: var(--text2);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+[data-theme="light"] .logo-sub {
+  color: #444466;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 500;
+  letter-spacing: .5px;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+[data-theme="light"] .nav-links a { color: #222244; }
+[data-theme="light"] .nav-links a:hover { color: #8a6200; }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.btn-admit {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: .85rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-admit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(201,168,76,.4);
+}
+.theme-toggle {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: var(--transition);
+}
+[data-theme="light"] .theme-toggle {
+  background: #e0e0f0;
+  color: #111118;
+}
+.theme-toggle:hover { border-color: var(--gold); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  transition: var(--transition);
+}
+[data-theme="light"] .hamburger span { background: #111118; }
+
+/* ── Mobile Menu ── */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  background: rgba(10,10,15,0.98);
+  backdrop-filter: blur(12px);
+  padding: 20px 5%;
+  z-index: 999;
+}
+[data-theme="light"] .mobile-menu { background: rgba(240,240,248,0.98); }
+.mobile-menu.open { display: block; }
+.mobile-menu ul { list-style: none; }
+.mobile-menu ul li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-menu ul a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+[data-theme="light"] .mobile-menu ul a { color: #111118; }
+[data-theme="light"] .mobile-menu ul a:hover { color: #8a6200; }
+[data-theme="light"] .mobile-menu ul a i { color: #8a6200; }
+
+/* ============================================================
+   HERO SECTION
+============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 5% 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,.12), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(74,144,217,.08), transparent);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .04;
+  background-image:
+    linear-gradient(var(--text) 1px, transparent 1px),
+    linear-gradient(90deg, var(--text) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #fff 40%, var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .hero h1 {
+  background: linear-gradient(135deg, #111118 40%, #8a6200);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--text2);
+  margin-bottom: 24px;
+  font-style: italic;
+}
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 8px 20px;
+  border-radius: 30px;
+  margin-bottom: 32px;
+}
+.stars { color: #f4c430; font-size: 1.1rem; }
+.rating-text { font-weight: 700; font-size: 1rem; }
+.rating-sub { color: var(--text2); font-size: .8rem; }
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(201,168,76,.4);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ============================================================
+   SECTION HEADERS & DIVIDERS
+============================================================ */
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.section-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.section-header h2 span { color: var(--gold); }
+.section-header p { color: var(--text2); font-size: .95rem; }
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ============================================================
+   SLIDERS (GLIMPSE + GALLERY)
+============================================================ */
+.glimpse-section { padding: 60px 5%; background: var(--dark2); }
+.gallery-section  { padding: 60px 5%; background: var(--dark); }
+.slider-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.slides { display: flex; transition: transform .6s cubic-bezier(.77,0,.18,1); }
+.slide {
+  min-width: 100%;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.slide-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.slide:nth-child(1) .slide-placeholder { background: linear-gradient(135deg,#1a0a00,#3d2000); }
+.slide:nth-child(2) .slide-placeholder { background: linear-gradient(135deg,#000d1a,#002040); }
+.slide:nth-child(3) .slide-placeholder { background: linear-gradient(135deg,#0a001a,#1a0040); }
+.slide:nth-child(4) .slide-placeholder { background: linear-gradient(135deg,#001a00,#003300); }
+.slide:nth-child(5) .slide-placeholder { background: linear-gradient(135deg,#1a0010,#40002a); }
+.slide:nth-child(6) .slide-placeholder { background: linear-gradient(135deg,#0f0f00,#2a2a00); }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slide-icon { font-size: 5rem; opacity: .4; color: var(--gold); }
+.slide-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 24px;
+  background: linear-gradient(transparent, rgba(0,0,0,.85));
+}
+.slide-caption h3 { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+.slide-caption p  { font-size: .85rem; color: var(--text2); }
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(201,168,76,.15);
+  border: 1px solid rgba(201,168,76,.4);
+  color: var(--gold);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: var(--transition);
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+.slider-btn:hover { background: var(--gold); color: #000; }
+.slider-btn.prev { left: 14px; }
+.slider-btn.next { right: 14px; }
+.dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.dot.active { background: var(--gold); width: 24px; }
+
+/* ============================================================
+   HIGHLIGHTS (Why Choose Aarambh)
+============================================================ */
+.highlights { padding: 80px 5%; background: var(--dark2); }
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.hi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+}
+.hi-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,168,76,.4);
+  box-shadow: 0 16px 40px rgba(0,0,0,.3);
+}
+.hi-icon { font-size: 2.4rem; margin-bottom: 16px; color: var(--gold); }
+.hi-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--gold); }
+.hi-card p  { color: var(--text2); font-size: .9rem; line-height: 1.6; }
+
+/* ============================================================
+   TIMINGS & PRICING TOGGLE
+============================================================ */
+.timings-toggle-section {
+  padding: 60px 5%;
+  background: var(--dark);
+  text-align: center;
+}
+.view-timings-btn {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  padding: 14px 36px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.view-timings-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(201,168,76,.4);
+}
+.hidden-section { display: none; }
+.hidden-section.visible {
+  display: block;
+  animation: fadeInUp .5s ease forwards;
+}
+.timings { padding: 60px 0 20px; }
+.timings-inner { max-width: 900px; margin: 0 auto; }
+.timing-main {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+.timing-main .big-time {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.timing-main p { color: var(--text2); }
+.shifts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+.shift-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: var(--transition);
+}
+.shift-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.shift-label {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  font-weight: 800;
+  font-size: .85rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+.shift-time  { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+.shift-price { color: var(--gold); font-size: .9rem; font-weight: 600; }
+.pricing { padding: 20px 0 40px; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.price-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+}
+.price-card.popular { border-color: var(--gold); }
+.price-card.popular::before {
+  content: 'Best Value';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  font-size: .7rem;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 10px;
+  letter-spacing: 1px;
+}
+.price-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+.price-shifts   { font-size: .85rem; color: var(--text2); margin-bottom: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.price-amount   { font-size: 2.4rem; font-weight: 900; color: var(--gold); margin-bottom: 2px; }
+.price-original { font-size: .85rem; color: var(--text2); text-decoration: line-through; margin-bottom: 2px; }
+.price-discount { font-size: .78rem; color: var(--success); font-weight: 700; margin-bottom: 8px; }
+.price-period   { color: var(--text2); font-size: .85rem; margin-bottom: 16px; }
+.price-detail   { font-size: .85rem; color: var(--text2); line-height: 1.6; }
+.close-section-btn {
+  display: block;
+  margin: 24px auto 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 10px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .9rem;
+  transition: var(--transition);
+}
+.close-section-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ============================================================
+   MAP SECTION
+============================================================ */
+.map-section { padding: 80px 5%; background: var(--dark2); }
+.map-inner   { max-width: 900px; margin: 0 auto; }
+.map-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.map-embed { width: 100%; height: 300px; border: none; }
+.map-info {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.map-address { display: flex; align-items: flex-start; gap: 12px; }
+.map-address .icon { font-size: 1.4rem; color: var(--gold); margin-top: 2px; }
+.map-address h4 { font-weight: 700; margin-bottom: 4px; }
+.map-address p  { color: var(--text2); font-size: .9rem; }
+.btn-direction {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: .9rem;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-direction:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201,168,76,.4);
+}
+
+/* ============================================================
+   ADMISSION FORM STYLES
+============================================================ */
+.form-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+.form-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 28px 0 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-section-title::before,
+.form-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: .5px;
+}
+.form-group input,
+.form-group select {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: .95rem;
+  transition: var(--transition);
+  outline: none;
+  font-family: inherit;
+}
+[data-theme="light"] .form-group input,
+[data-theme="light"] .form-group select {
+  background: #e8e8f5;
+  color: #111;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,.1);
+}
+.form-group input.error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(231,76,60,.15);
+}
+.error-msg {
+  font-size: .78rem;
+  color: var(--danger);
+  margin-top: 2px;
+  display: none;
+}
+.error-msg.show { display: block; }
+
+/* Purpose Buttons */
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.purpose-btn {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .85rem;
+  text-align: center;
+  transition: var(--transition);
+}
+.purpose-btn.active {
+  background: rgba(201,168,76,.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Shift Selection Buttons */
+.shift-select-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.shift-select-btn {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 14px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transition);
+}
+.shift-select-btn.selected {
+  background: rgba(201,168,76,.15);
+  border-color: var(--gold);
+}
+.shift-select-btn .s-label  { font-weight: 800; color: var(--gold); font-size: 1.1rem; }
+.shift-select-btn .s-time   { font-size: .75rem; color: var(--text2); margin-top: 4px; }
+.shift-select-btn .s-price  { font-size: .8rem;  color: var(--text2); margin-top: 2px; }
+
+/* Price Summary */
+.price-summary {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.price-summary .lbl    { color: var(--text2); font-size: .9rem; }
+.price-summary .amount { font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+.price-summary .discount-note { font-size: .78rem; color: var(--success); margin-top: 2px; }
+
+/* Payment Method Buttons */
+.payment-choice {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+.pay-btn {
+  flex: 1;
+  background: var(--dark3);
+  border: 2px solid var(--border);
+  color: var(--text);
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: var(--transition);
+  text-align: center;
+}
+.pay-btn.selected {
+  background: rgba(201,168,76,.1);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Online Payment Area */
+.payment-details {
+  display: none;
+  margin-top: 16px;
+  padding: 24px;
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.payment-details.show { display: block; }
+
+/* QR Code Box — EDIT 2 */
+.qr-code-box {
+  width: 190px;
+  height: 190px;
+  background: #ffffff;
+  border-radius: 12px;
+  margin: 0 auto 16px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(201,168,76,.25);
+}
+.qr-code-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.qr-code-box .qr-placeholder-icon {
+  font-size: 3.5rem;
+  color: #888;
+}
+
+/* UPI Info */
+.upi-block {
+  text-align: center;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: rgba(201,168,76,.08);
+  border: 1px solid rgba(201,168,76,.25);
+  border-radius: 8px;
+}
+.upi-id   { font-weight: 700; color: var(--gold); font-size: .95rem; }
+.upi-name { font-size: .85rem; color: var(--text2); margin-top: 4px; }
+
+/* EDIT 3 — "Payment Done?" YES/NO */
+.payment-done-question {
+  text-align: center;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.payment-done-question p {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+  letter-spacing: .5px;
+}
+.payment-yn-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+.btn-yes {
+  background: linear-gradient(135deg, var(--success), #27ae60);
+  color: #fff;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 1px;
+}
+.btn-yes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46,204,113,.4);
+}
+.btn-no {
+  background: transparent;
+  color: var(--danger);
+  border: 2px solid var(--danger);
+  padding: 12px 36px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 1px;
+}
+.btn-no:hover {
+  background: rgba(231,76,60,.1);
+  transform: translateY(-2px);
+}
+
+/* Payment Done Feedback Messages */
+.payment-feedback {
+  display: none;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  text-align: center;
+  line-height: 1.7;
+  font-size: .95rem;
+}
+.payment-feedback.show { display: block; }
+.payment-feedback.yes-feedback {
+  background: rgba(46,204,113,.1);
+  border: 1px solid rgba(46,204,113,.4);
+  color: var(--text2);
+}
+.payment-feedback.yes-feedback strong {
+  color: var(--success);
+  font-size: 1rem;
+}
+.payment-feedback.no-feedback {
+  background: rgba(231,76,60,.08);
+  border: 1px solid rgba(231,76,60,.3);
+  color: var(--text2);
+}
+.payment-feedback.no-feedback strong {
+  color: var(--danger);
+  font-size: 1.05rem;
+}
+
+/* Cash Payment */
+.cash-msg {
+  text-align: center;
+  padding: 16px 10px;
+  font-size: .95rem;
+  color: var(--text2);
+}
+.cash-msg strong { color: var(--gold); }
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  border: none;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  margin-top: 24px;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,168,76,.4);
+}
+
+/* ============================================================
+   PW COUPON CODE SECTION — EDIT 1
+============================================================ */
+.pw-coupon-section {
+  padding: 70px 5%;
+  background: var(--dark2);
+  position: relative;
+  overflow: hidden;
+}
+/* Subtle decorative gradient glow */
+.pw-coupon-section::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(201,168,76,.08), transparent 70%);
+  pointer-events: none;
+}
+.pw-coupon-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.pw-coupon-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.pw-coupon-inner h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.pw-coupon-inner h2 span {
+  color: var(--gold);
+}
+.pw-coupon-desc {
+  font-size: 1rem;
+  color: var(--text2);
+  line-height: 1.8;
+  margin-bottom: 28px;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* The highlighted coupon code box */
+.coupon-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  background: linear-gradient(135deg, #1a1a00, #2a2a00);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 30px rgba(201,168,76,.3);
+  margin-bottom: 18px;
+}
+.coupon-code-text {
+  padding: 16px 28px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--gold2);
+  letter-spacing: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: all;
+  cursor: pointer;
+  border-right: 2px solid var(--gold);
+}
+.coupon-copy-btn {
+  padding: 16px 22px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  border: none;
+  font-size: .9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.coupon-copy-btn:hover {
+  background: linear-gradient(135deg, var(--gold2), #ffe080);
+}
+.coupon-copy-btn.copied {
+  background: linear-gradient(135deg, var(--success), #27ae60);
+  color: #fff;
+}
+.pw-note {
+  font-size: .85rem;
+  color: var(--text2);
+  margin-top: 12px;
+}
+.pw-note i { color: var(--gold); margin-right: 4px; }
+
+/* Toast notification */
+.toast-msg {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--success);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: .9rem;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(46,204,113,.5);
+}
+.toast-msg.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   OWNER SECTION
+============================================================ */
+.owner { padding: 80px 5%; background: var(--dark); }
+.owner-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+.owner-avatar {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  border: 4px solid var(--border);
+  box-shadow: 0 0 40px rgba(201,168,76,.2);
+  overflow: hidden;
+}
+.owner-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.owner-name  { font-size: 1.6rem; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+.owner-title { color: var(--text2); font-size: .9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+.owner-msg-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  position: relative;
+}
+.owner-msg-box::before {
+  content: '\201C';
+  position: absolute;
+  top: -16px; left: 24px;
+  font-size: 4rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.lang-toggle-owner {
+  position: absolute;
+  top: 14px; right: 14px;
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.lang-btn {
+  padding: 4px 12px;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  transition: var(--transition);
+}
+.lang-btn.active { background: var(--gold); color: #000; }
+.owner-msg-text {
+  font-size: .95rem;
+  color: var(--text2);
+  line-height: 1.8;
+  margin-top: 8px;
+  text-align: left;
+}
+.trust-badges {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.trust-badge {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: .8rem;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============================================================
+   NOTICE TOGGLE
+============================================================ */
+.notice-toggle-section {
+  padding: 40px 5%;
+  background: var(--dark2);
+  text-align: center;
+}
+.notice-toggle-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.notice-toggle-btn:hover { border-color: var(--gold); color: var(--gold); }
+.notice-hidden { display: none; padding: 0 5% 40px; }
+.notice-hidden.visible {
+  display: block;
+  animation: fadeInUp .5s ease forwards;
+}
+.notice-inner { max-width: 800px; margin: 0 auto; }
+.notice-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lang-toggle-notice {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.notice-list { display: flex; flex-direction: column; gap: 14px; }
+.notice-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: var(--transition);
+}
+.notice-item:hover { border-color: rgba(201,168,76,.3); }
+.notice-item.urgent { border-left: 4px solid var(--danger); }
+.notice-dot     { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex-shrink: 0; }
+.notice-dot.red { background: var(--danger); }
+.notice-content h4 { font-weight: 700; margin-bottom: 4px; }
+.notice-content p  { font-size: .88rem; color: var(--text2); line-height: 1.6; }
+.notice-date  { font-size: .75rem; color: var(--text2); margin-top: 6px; }
+.notice-tag   { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: .72rem; font-weight: 700; margin-right: 6px; }
+.notice-tag.urgent-tag { background: rgba(231,76,60,.15); color: var(--danger); border: 1px solid rgba(231,76,60,.3); }
+.notice-tag.new-tag    { background: rgba(46,204,113,.12); color: var(--success); border: 1px solid rgba(46,204,113,.3); }
+
+/* ============================================================
+   CONTACT SECTION
+============================================================ */
+.contact { padding: 80px 5%; background: var(--dark); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 20px;
+  text-align: center;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.contact-card:hover {
+  border-color: rgba(201,168,76,.4);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+.contact-icon-box {
+  width: 48px; height: 48px;
+  border-radius: 10px;
+  background: rgba(201,168,76,.1);
+  border: 1px solid rgba(201,168,76,.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+.contact-card h4 {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.contact-card a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: .88rem;
+  transition: var(--transition);
+}
+.contact-card a:hover { color: var(--gold); }
+.contact-card p { color: var(--text2); font-size: .85rem; line-height: 1.6; }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+  background: var(--dark3);
+  border-top: 1px solid var(--border);
+  padding: 40px 5% 20px;
+}
+.footer-inner {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.footer-brand p {
+  color: var(--text2);
+  font-size: .88rem;
+  line-height: 1.7;
+  max-width: 280px;
+  margin-top: 10px;
+}
+.footer-col h4 {
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-size: .9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 8px; }
+.footer-col ul a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: .88rem;
+  transition: var(--transition);
+}
+.footer-col ul a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom p { color: var(--text2); font-size: .82rem; }
+
+/* Developer Credit — updated to BOLD as requested */
+.dev-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.dev-credit .dev-label {
+  color: var(--text2);
+  font-size: .9rem;
+  font-weight: 900;           /* BOLD as requested */
+}
+.dev-credit .dev-name {
+  color: var(--gold);
+  font-size: .95rem;
+  font-weight: 900;           /* BOLD as requested */
+  text-decoration: none;
+  letter-spacing: .5px;
+}
+.dev-credit .dev-phone {
+  color: var(--gold2);
+  font-size: .9rem;
+  font-weight: 900;           /* BOLD as requested */
+  text-decoration: none;
+}
+.dev-credit .dev-phone:hover { text-decoration: underline; }
+
+/* ============================================================
+   FLOATING CALL BUTTON
+============================================================ */
+.float-call {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 999;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(201,168,76,.5);
+  transition: var(--transition);
+}
+.float-call:hover { transform: scale(1.1); }
+
+/* ============================================================
+   LOADING OVERLAY — Option A (Spinning Circle)
+============================================================ */
+.loading-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(6px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.loading-overlay.active {
+  display: flex;
+}
+/* Spinning circle */
+.loading-spinner {
+  width: 62px;
+  height: 62px;
+  border: 5px solid rgba(201, 168, 76, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.loading-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.loading-subtext {
+  font-size: .85rem;
+  color: var(--text2);
+  margin-top: -12px;
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate { opacity: 0; animation: fadeInUp .6s ease forwards; }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 768px) {
+  .nav-links,
+  .nav-actions .btn-admit { display: none; }
+  .hamburger { display: flex; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .shift-select-grid { grid-template-columns: repeat(2, 1fr); }
+  .purpose-grid { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 90px 5% 50px; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .payment-choice { flex-direction: column; }
+  .info-card-body { padding: 20px 18px; }
+  .info-card-header { padding: 20px 18px; }
+  .info-action-btns { flex-direction: column; }
+  .coupon-code-box { flex-direction: column; }
+  .coupon-code-text { border-right: none; border-bottom: 2px solid var(--gold); }
+  .payment-yn-btns { gap: 10px; }
+  .btn-yes, .btn-no { padding: 12px 24px; }
+}
+@media (max-width: 480px) {
+  .slide { height: 260px; }
+  .purpose-grid { grid-template-columns: 1fr; }
+  .form-wrap { padding: 24px 16px; }
+  .lang-toggle-owner { position: static; margin: 0 auto 12px; }
+  .coupon-code-text { font-size: 1.2rem; letter-spacing: 2px; padding: 14px 18px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING OVERLAY — shown while EmailJS sends
+============================================================ -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Processing...</div>
+  <div class="loading-subtext">Please wait, do not close this page</div>
+</div>
+
+<!-- ============================================================
+     TOAST NOTIFICATION (Coupon Copy)
+============================================================ -->
+<div class="toast-msg" id="toastMsg">
+  <i class="fa-solid fa-circle-check"></i>
+  Coupon Code Copied!
+</div>
+
+<!-- ============================================================
+     ADMISSION OVERLAY PAGE
+============================================================ -->
+<div class="overlay-page" id="admissionPage">
+
+  <!-- Sticky header with Go Back button -->
+  <div class="adm-page-header">
+    <div class="adm-page-header-inner">
+      <button class="back-btn" onclick="closeAdmission()">
+        <i class="fa-solid fa-arrow-left"></i> Go Back
+      </button>
+      <span class="adm-page-title">
+        <i class="fa-solid fa-book-open"></i> Aarambh Library — Admission
+      </span>
+      <!-- Spacer to keep title centred -->
+      <div style="width: 110px;"></div>
+    </div>
+  </div>
+
+  <!-- Form body -->
+  <div class="adm-page-body">
+    <div class="form-wrap">
+
+      <!-- ── Personal Information ── -->
+      <div class="form-section-title">Personal Information</div>
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-user"></i> Full Name *</label>
+          <input type="text" id="name" placeholder="Enter your full name"/>
+          <span class="error-msg" id="err-name">Full name is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-user-tie"></i> Father's Name *</label>
+          <input type="text" id="father" placeholder="Father's full name"/>
+          <span class="error-msg" id="err-father">Father's name is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-user"></i> Mother's Name *</label>
+          <input type="text" id="mother" placeholder="Mother's full name"/>
+          <span class="error-msg" id="err-mother">Mother's name is required.</span>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="form-group">
+          <label><i class="fa-solid fa-calendar-days"></i> Date of Birth *</label>
+          <input type="date" id="dob" max=""/>
+          <span class="error-msg" id="err-dob">Date of birth is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-id-card"></i> Aadhaar Number * (12 digits)</label>
+          <input type="text" id="aadhaar" placeholder="XXXX XXXX XXXX" maxlength="14"/>
+          <span class="error-msg" id="err-aadhaar">Enter a valid 12-digit Aadhaar number.</span>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-phone"></i> Mobile Number * (10 digits)</label>
+          <input type="tel" id="mobile" placeholder="XXXXXXXXXX" maxlength="10"/>
+          <span class="error-msg" id="err-mobile">Enter a valid 10-digit mobile number.</span>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Email ID *</label>
+          <input type="email" id="email" placeholder="your@email.com"/>
+          <span class="error-msg" id="err-email">Enter a valid email address.</span>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-venus-mars"></i> Gender *</label>
+          <select id="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+          <span class="error-msg" id="err-gender">Please select your gender.</span>
+        </div>
+
+        <div class="form-group full">
+          <label><i class="fa-solid fa-map-marker-alt"></i> Address *</label>
+          <input type="text" id="address" placeholder="Village / Town, District, State"/>
+          <span class="error-msg" id="err-address">Address is required.</span>
+        </div>
+
+      </div><!-- /form-grid -->
+
+      <!-- ── Study Purpose ── -->
+      <div class="form-section-title">Study Purpose</div>
+      <div class="purpose-grid">
+        <button type="button" class="purpose-btn" onclick="selectPurpose(this, 'Government Exams')">
+          <i class="fa-solid fa-landmark"></i> Government Exams
+        </button>
+        <button type="button" class="purpose-btn" onclick="selectPurpose(this, 'Board Exams (5–12)')">
+          <i class="fa-solid fa-book"></i> Board Exams (5–12)
+        </button>
+        <button type="button" class="purpose-btn" onclick="selectPurpose(this, 'Others')">
+          <i class="fa-solid fa-pen"></i> Others
+        </button>
+      </div>
+      <span class="error-msg" id="err-purpose">Please select your study purpose.</span>
+
+      <!-- ── Shift Selection ── -->
+      <div class="form-section-title">Select Shift(s)</div>
+      <div class="shift-select-grid">
+        <div class="shift-select-btn" onclick="toggleShift(this, 'A')">
+          <div class="s-label">Shift A</div>
+          <div class="s-time">6 AM – 10 AM</div>
+          <div class="s-price">₹250/mo</div>
+        </div>
+        <div class="shift-select-btn" onclick="toggleShift(this, 'B')">
+          <div class="s-label">Shift B</div>
+          <div class="s-time">10 AM – 2 PM</div>
+          <div class="s-price">₹250/mo</div>
+        </div>
+        <div class="shift-select-btn" onclick="toggleShift(this, 'C')">
+          <div class="s-label">Shift C</div>
+          <div class="s-time">2 PM – 6 PM</div>
+          <div class="s-price">₹250/mo</div>
+        </div>
+        <div class="shift-select-btn" onclick="toggleShift(this, 'D')">
+          <div class="s-label">Shift D</div>
+          <div class="s-time">6 PM – 10 PM</div>
+          <div class="s-price">₹250/mo</div>
+        </div>
+      </div>
+      <span class="error-msg" id="err-shifts">Please select at least one shift.</span>
+
+      <!-- ── Price Summary ── -->
+      <div class="price-summary" id="priceSummary">
+        <div>
+          <div class="lbl">Selected Shifts: <strong id="shiftCount">None</strong></div>
+          <div class="discount-note" id="discountNote" style="display:none;"></div>
+          <div style="font-size:.78rem; color:var(--text2); margin-top:2px;">
+            Admission is FREE — no registration charge
+          </div>
+        </div>
+        <div class="amount" id="totalPrice">₹0</div>
+      </div>
+
+      <!-- ── Payment Method ── -->
+      <div class="form-section-title">Payment Method</div>
+      <div class="payment-choice">
+        <div class="pay-btn" id="payOnlineBtn" onclick="selectPayment('online')">
+          <i class="fa-solid fa-credit-card"></i> Pay Online<br>
+          <small>UPI / QR Code</small>
+        </div>
+        <div class="pay-btn" id="payCashBtn" onclick="selectPayment('cash')">
+          <i class="fa-solid fa-money-bill-wave"></i> Cash at Library<br>
+          <small>Pay at Counter</small>
+        </div>
+      </div>
+      <span class="error-msg" id="err-payment">Please select a payment method.</span>
+
+      <!-- ── ONLINE PAYMENT DETAILS (EDIT 2 + EDIT 3) ── -->
+      <div class="payment-details" id="onlinePaySection">
+
+        <!-- QR Code Box — dynamically updated by JS (EDIT 2) -->
+        <div class="qr-code-box" id="qrCodeBox">
+          <!-- Default placeholder shown before shifts are selected -->
+          <i class="fa-solid fa-qrcode qr-placeholder-icon"></i>
+        </div>
+
+        <!-- UPI details -->
+        <div class="upi-block">
+          <div class="upi-id">UPI ID: singhashish78712@okaxis</div>
+          <div class="upi-name">Name: ASHISH SINGH</div>
+        </div>
+
+        <!-- EDIT 3 — "Payment Done?" YES / NO question -->
+        <div class="payment-done-question">
+          <p>Payment Done ?</p>
+          <div class="payment-yn-btns">
+            <button class="btn-yes" onclick="handlePaymentYes()">
+              <i class="fa-solid fa-circle-check"></i> YES
+            </button>
+            <button class="btn-no" onclick="handlePaymentNo()">
+              <i class="fa-solid fa-circle-xmark"></i> NO
+            </button>
+          </div>
+        </div>
+
+        <!-- YES feedback message -->
+        <div class="payment-feedback yes-feedback" id="yesFeedback">
+          <strong>Thank you! ✅</strong><br>
+          Your Payment will be verified within 24 hours.<br>
+          We will inform you on your registered mobile no.
+        </div>
+
+        <!-- NO feedback message -->
+        <div class="payment-feedback no-feedback" id="noFeedback">
+          <strong>Pay cash at Library Counter !</strong>
+        </div>
+
+      </div><!-- /onlinePaySection -->
+
+      <!-- ── CASH PAYMENT DETAILS ── -->
+      <div class="payment-details" id="cashPaySection">
+        <div class="cash-msg">
+          <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:1.8rem; display:block; margin-bottom:10px;"></i>
+          No problem! Visit the Library and <strong>pay cash at counter.</strong>
+        </div>
+      </div>
+
+      <!-- ── Submit Button ── -->
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+        <i class="fa-solid fa-paper-plane"></i> SUBMIT ADMISSION REQUEST
+      </button>
+
+    </div><!-- /form-wrap -->
+  </div><!-- /adm-page-body -->
+</div><!-- /admissionPage -->
+
+<!-- ============================================================
+     SUCCESS / STUDENT DETAILS OVERLAY PAGE
+============================================================ -->
+<div class="overlay-page" id="successPage">
+
+  <div class="adm-page-header">
+    <div class="adm-page-header-inner">
+      <button class="back-btn" onclick="goHomeFromSuccess()">
+        <i class="fa-solid fa-house"></i> Home
+      </button>
+      <span class="adm-page-title">Registration Confirmed</span>
+      <div style="width: 100px;"></div>
+    </div>
+  </div>
+
+  <div class="info-page-wrap">
+
+    <!-- Screenshot reminder -->
+    <div class="screenshot-note">
+      <i class="fa-solid fa-camera"></i>
+      <span>Please take a screenshot or download this page for your records.</span>
+    </div>
+
+    <!-- The A4-style card -->
+    <div class="info-card" id="infoCard">
+      <div class="info-card-header">
+        <div class="lib-name">📚 AARAMBH LIBRARY</div>
+        <div class="reg-title">STUDENT REGISTRATION DETAILS</div>
+      </div>
+      <!-- Rows are injected by JS -->
+      <div class="info-card-body" id="infoCardBody"></div>
+      <div class="info-card-footer">
+        <div class="success-line">🎉 Registration Successful!</div>
+        <div class="query-line">
+          Thank you for registering at Aarambh Library.<br>
+          We will confirm your seat within 24 hours.<br>
+          For queries, Call: <strong style="color:var(--gold)">6204627691</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="info-action-btns">
+      <button class="btn-download" onclick="downloadPDF()">
+        <i class="fa-solid fa-file-pdf"></i> Download PDF
+      </button>
+      <button class="btn-home-redirect" onclick="goHomeFromSuccess()">
+        <i class="fa-solid fa-house"></i> Back to Home
+      </button>
+    </div>
+
+    <!-- EmailJS status -->
+    <div id="emailStatus" style="text-align:center; margin-top:12px; font-size:.85rem; color:var(--text2);"></div>
+
+  </div>
+</div><!-- /successPage -->
+
+
+<!-- ============================================================
+     MAIN WEBSITE HTML STARTS HERE
+============================================================ -->
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+      <div class="logo-text-wrap">
+        <span class="logo-text">AARAMBH LIBRARY</span>
+        <span class="logo-sub">AT ITARHI, BUXAR</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#highlights">Features</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#owner">About Owner</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="btn-admit" onclick="openAdmission()">
+        <i class="fa-solid fa-graduation-cap"></i> Get Admission
+      </button>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#home"      onclick="toggleMenu()"><i class="fa-solid fa-house"></i>          Home</a></li>
+    <li><a href="#highlights" onclick="toggleMenu()"><i class="fa-solid fa-star"></i>          Features</a></li>
+    <li><a href="#location"  onclick="toggleMenu()"><i class="fa-solid fa-map-pin"></i>        Location</a></li>
+    <li><a href="#owner"     onclick="toggleMenu()"><i class="fa-solid fa-user"></i>           About Owner</a></li>
+    <li><a href="#contact"   onclick="toggleMenu()"><i class="fa-solid fa-phone"></i>          Contact</a></li>
+    <li><a href="#"          onclick="openAdmission(); toggleMenu();"><i class="fa-solid fa-graduation-cap"></i> Get Admission</a></li>
+  </ul>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg"><div class="hero-grid"></div></div>
+  <div class="hero-content animate">
+    <h1>AARAMBH<br>LIBRARY</h1>
+    <p class="hero-tagline">"Beginning Of Your Success"</p>
+    <div class="rating-badge">
+      <span class="stars">★★★★½</span>
+      <span class="rating-text">4.5</span>
+      <span class="rating-sub">Google Verified Rating</span>
+    </div>
+    <p style="color:var(--text2); margin-bottom:28px; font-size:1rem;">
+      Welcome to <strong style="color:var(--gold)">Aarambh Library</strong> — your dedicated space
+      for focused learning, disciplined study, and achieving your academic dreams.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openAdmission()">
+        <i class="fa-solid fa-graduation-cap"></i> Get Admission Now
+      </button>
+      <button class="btn-outline" onclick="openTimings()">
+        <i class="fa-regular fa-clock"></i> View Timings
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── OUR LIBRARY GLIMPSE SLIDER ── -->
+<section class="glimpse-section" id="glimpse">
+  <div class="section-header">
+    <h2>Our Library <span>Glimpse</span></h2>
+    <p>"Take a glimpse of our premium study Environment"</p>
+  </div>
+  <div class="slider-wrap" id="glimpseWrap">
+    <div class="slides" id="glimpseSlides">
+      <div class="slide">
+        <div class="slide-placeholder">
+          <img src="Library01.jpg" alt="Library 01"
+               onerror="this.outerHTML='<span class=\'slide-icon\'><i class=\'fa-solid fa-book-open\'></i></span>'"/>
+        </div>
+        <div class="slide-caption"><h3>Reading Hall</h3><p>Main study area — spacious & well-lit</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder">
+          <img src="Library02.jpg" alt="Library 02"
+               onerror="this.outerHTML='<span class=\'slide-icon\'><i class=\'fa-solid fa-lightbulb\'></i></span>'"/>
+        </div>
+        <div class="slide-caption"><h3>Premium Lighting</h3><p>Eye-friendly illumination throughout</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder">
+          <img src="Library03.jpg" alt="Library 03"
+               onerror="this.outerHTML='<span class=\'slide-icon\'><i class=\'fa-solid fa-chair\'></i></span>'"/>
+        </div>
+        <div class="slide-caption"><h3>Comfortable Seating</h3><p>50 ergonomic seats available</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder">
+          <img src="Library04.jpg" alt="Library 04"
+               onerror="this.outerHTML='<span class=\'slide-icon\'><i class=\'fa-solid fa-volume-xmark\'></i></span>'"/>
+        </div>
+        <div class="slide-caption"><h3>Silent Zone</h3><p>Zero distraction environment</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder">
+          <img src="Library05.jpg" alt="Library 05 - Office"
+               onerror="this.outerHTML='<span class=\'slide-icon\'><i class=\'fa-solid fa-briefcase\'></i></span>'"/>
+        </div>
+        <div class="slide-caption"><h3>Office</h3><p>Administration & reception area</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder">
+          <img src="Library06.jpg" alt="Library 06 - From Outside"
+               onerror="this.outerHTML='<span class=\'slide-icon\'><i class=\'fa-solid fa-building\'></i></span>'"/>
+        </div>
+        <div class="slide-caption"><h3>From Outside</h3><p>Our library's exterior view</p></div>
+      </div>
+    </div>
+    <button class="slider-btn prev" onclick="moveGlimpse(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-btn next" onclick="moveGlimpse(1)"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+  <div class="dots" id="glimpseDots"></div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── LIBRARY GALLERY SLIDER ── -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header">
+    <h2>Library <span>Gallery</span></h2>
+  </div>
+  <div class="slider-wrap" id="galleryWrap">
+    <div class="slides" id="gallerySlides">
+      <div class="slide">
+        <div class="slide-placeholder" style="background:linear-gradient(135deg,#1a0a00,#3d2000);">
+          <span class="slide-icon"><i class="fa-solid fa-book-open"></i></span>
+        </div>
+        <div class="slide-caption"><h3>Main Reading Hall</h3><p>Spacious & well-lit study area</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder" style="background:linear-gradient(135deg,#000d1a,#002040);">
+          <span class="slide-icon"><i class="fa-solid fa-lightbulb"></i></span>
+        </div>
+        <div class="slide-caption"><h3>Premium Lighting</h3><p>Eye-friendly illumination</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder" style="background:linear-gradient(135deg,#0a001a,#1a0040);">
+          <span class="slide-icon"><i class="fa-solid fa-chair"></i></span>
+        </div>
+        <div class="slide-caption"><h3>Comfortable Seating</h3><p>50 ergonomic seats available</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder" style="background:linear-gradient(135deg,#001a00,#003300);">
+          <span class="slide-icon"><i class="fa-solid fa-volume-xmark"></i></span>
+        </div>
+        <div class="slide-caption"><h3>Silent Zone</h3><p>Zero distraction environment</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder" style="background:linear-gradient(135deg,#1a0010,#40002a);">
+          <span class="slide-icon"><i class="fa-solid fa-snowflake"></i></span>
+        </div>
+        <div class="slide-caption"><h3>Climate Controlled</h3><p>Comfortable all year round</p></div>
+      </div>
+      <div class="slide">
+        <div class="slide-placeholder" style="background:linear-gradient(135deg,#0f0f00,#2a2a00);">
+          <span class="slide-icon"><i class="fa-solid fa-trophy"></i></span>
+        </div>
+        <div class="slide-caption"><h3>Success Board</h3><p>Celebrating student achievements</p></div>
+      </div>
+    </div>
+    <button class="slider-btn prev" onclick="moveGallery(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-btn next" onclick="moveGallery(1)"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+  <div class="dots" id="galleryDots"></div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── HIGHLIGHTS ── -->
+<section class="highlights" id="highlights">
+  <div class="section-header">
+    <h2>Why Choose <span>Aarambh?</span></h2>
+    <p>Everything you need for successful preparation</p>
+  </div>
+  <div class="highlights-grid">
+    <div class="hi-card animate">
+      <div class="hi-icon"><i class="fa-solid fa-chair"></i></div>
+      <h3>50 Seats Available</h3>
+      <p>Dedicated personal study spots with ample space for focus and comfort.</p>
+    </div>
+    <div class="hi-card animate">
+      <div class="hi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+      <h3>Affordable Pricing</h3>
+      <p>Starting at ₹250/month — quality education space that fits every budget.</p>
+    </div>
+    <div class="hi-card animate">
+      <div class="hi-icon"><i class="fa-solid fa-wind"></i></div>
+      <h3>शांत Environment</h3>
+      <p>Calm, noise-free, पढ़ाई के लिए perfect माहौल for deep concentration.</p>
+    </div>
+    <div class="hi-card animate">
+      <div class="hi-icon"><i class="fa-regular fa-clock"></i></div>
+      <h3>16-Hour Access</h3>
+      <p>Open 6 AM to 10 PM daily — study at your preferred time, any shift.</p>
+    </div>
+    <div class="hi-card animate">
+      <div class="hi-icon"><i class="fa-solid fa-globe"></i></div>
+      <h3>Online Admission</h3>
+      <p>Register online from anywhere — quick, easy, paperless enrollment.</p>
+    </div>
+    <div class="hi-card animate">
+      <div class="hi-icon"><i class="fa-solid fa-star"></i></div>
+      <h3>Google Verified 4.5★</h3>
+      <p>Trusted by hundreds of students — rated highly for quality & discipline.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── TIMINGS & PRICING TOGGLE ── -->
+<section class="timings-toggle-section" id="timings-toggle">
+  <div class="section-header">
+    <h2>Shifts & <span>Pricing</span></h2>
+    <p>Click below to explore available shifts and monthly fee plans</p>
+  </div>
+  <button class="view-timings-btn" onclick="openTimings()" id="viewTimingsBtn">
+    <i class="fa-regular fa-clock"></i> View Timings & Pricing
+  </button>
+
+  <div class="hidden-section" id="timingsSection">
+    <div class="timings">
+      <div class="timings-inner">
+        <div class="timing-main">
+          <div class="big-time"><i class="fa-regular fa-clock"></i> 6:00 AM – 10:00 PM</div>
+          <p>Open Daily • All Days • No Holidays</p>
+        </div>
+        <div class="shifts-grid">
+          <div class="shift-card"><div class="shift-label">Shift A</div><div class="shift-time">6:00 AM – 10:00 AM</div><div class="shift-price">₹250 / month</div></div>
+          <div class="shift-card"><div class="shift-label">Shift B</div><div class="shift-time">10:00 AM – 2:00 PM</div><div class="shift-price">₹250 / month</div></div>
+          <div class="shift-card"><div class="shift-label">Shift C</div><div class="shift-time">2:00 PM – 6:00 PM</div> <div class="shift-price">₹250 / month</div></div>
+          <div class="shift-card"><div class="shift-label">Shift D</div><div class="shift-time">6:00 PM – 10:00 PM</div><div class="shift-price">₹250 / month</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pricing">
+      <div class="section-header" style="margin-bottom:28px;">
+        <h2>Transparent <span>Pricing</span></h2>
+        <p>Special discounts for multiple shifts — no hidden charges</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-shifts">1 Shift</div>
+          <div class="price-amount">₹250</div>
+          <div class="price-period">per month</div>
+          <div class="price-detail">Any single shift of your choice (4 hrs/day)</div>
+        </div>
+        <div class="price-card">
+          <div class="price-shifts">2 Shifts</div>
+          <div class="price-original">₹500</div>
+          <div class="price-discount">🎉 Save ₹50</div>
+          <div class="price-amount">₹450</div>
+          <div class="price-period">per month</div>
+          <div class="price-detail">8 hours daily access — great value</div>
+        </div>
+        <div class="price-card popular">
+          <div class="price-shifts">3 Shifts</div>
+          <div class="price-original">₹750</div>
+          <div class="price-discount">🎉 Save ₹100</div>
+          <div class="price-amount">₹650</div>
+          <div class="price-period">per month</div>
+          <div class="price-detail">12 hours/day — serious exam prep</div>
+        </div>
+        <div class="price-card">
+          <div class="price-shifts">Full Day</div>
+          <div class="price-original">₹1000</div>
+          <div class="price-discount">🎉 Save ₹150</div>
+          <div class="price-amount">₹850</div>
+          <div class="price-period">per month</div>
+          <div class="price-detail">All 4 shifts — full 16 hrs daily access</div>
+        </div>
+      </div>
+    </div>
+    <button class="close-section-btn" onclick="closeTimings()">
+      <i class="fa-solid fa-chevron-up"></i> Close
+    </button>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── MAP ── -->
+<section class="map-section" id="location">
+  <div class="section-header">
+    <h2>Find <span>Us</span></h2>
+    <p>Conveniently located in Itarhi, Buxar</p>
+  </div>
+  <div class="map-inner">
+    <div class="map-box">
+      <iframe class="map-embed"
+        src="https://maps.google.com/maps?q=Itarhi,+Buxar,+Bihar,+India&output=embed&z=15"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Aarambh Library Location">
+      </iframe>
+      <div class="map-info">
+        <div class="map-address">
+          <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
+          <div>
+            <h4>Aarambh Library</h4>
+            <p>Itarhi, Buxar, Bihar, India<br>Open: 6:00 AM – 10:00 PM Daily</p>
+          </div>
+        </div>
+        <a class="btn-direction"
+           href="https://maps.app.goo.gl/sDqBViRfHE3x5T1g9?g_st=aw"
+           target="_blank" rel="noopener">
+          <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── OWNER ── -->
+<section class="owner" id="owner">
+  <div class="section-header">
+    <h2>Meet the <span>Owner</span></h2>
+  </div>
+  <div class="owner-inner">
+    <div class="owner-avatar">
+      <img src="Ashish.jpg" alt="Ashish Kumar Singh"
+           onerror="this.outerHTML='<i class=\'fa-solid fa-user-tie\'></i>'"/>
+    </div>
+    <div class="owner-name">Ashish Kumar Singh</div>
+    <div class="owner-title">Founder &amp; Owner — Aarambh Library</div>
+    <div class="owner-msg-box">
+      <div class="lang-toggle-owner">
+        <button class="lang-btn active" onclick="setOwnerLang('en', this)">Eng</button>
+        <button class="lang-btn"        onclick="setOwnerLang('hi', this)">हिन्दी</button>
+      </div>
+      <p class="owner-msg-text" id="ownerMsgText">
+        Aarambh Library was founded with a single vision: to provide students in Itarhi and Buxar
+        with a world-class, distraction-free study environment at a price they can afford.
+        Every seat, every shift, and every policy at Aarambh is designed keeping the student's
+        success in mind. We believe that a focused environment is the first step toward achieving
+        your dreams — and we're here to provide exactly that.
+      </p>
+    </div>
+    <div class="trust-badges">
+      <div class="trust-badge"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i> Verified Owner</div>
+      <div class="trust-badge"><i class="fa-solid fa-star"         style="color:#f4c430"></i>          4.5 Google Rating</div>
+      <div class="trust-badge"><i class="fa-solid fa-users"        style="color:var(--gold)"></i>      100+ Students</div>
+      <div class="trust-badge"><i class="fa-solid fa-location-dot" style="color:var(--gold)"></i>      Itarhi, Buxar</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── NOTICE TOGGLE ── -->
+<section class="notice-toggle-section" id="notice-toggle">
+  <button class="notice-toggle-btn" onclick="toggleNotice()" id="noticeToggleBtn">
+    <i class="fa-solid fa-bell"></i>
+    Notices &amp; Announcements
+    <i class="fa-solid fa-chevron-down" id="noticeChevron"></i>
+  </button>
+</section>
+
+<div class="notice-hidden" id="noticeHidden">
+  <div class="notice-inner">
+    <div class="notice-header-row">
+      <h3 style="font-size:1.3rem; font-weight:800;">
+        <i class="fa-solid fa-bell" style="color:var(--gold)"></i>
+        Notices &amp; Announcements
+      </h3>
+      <div class="lang-toggle-notice">
+        <button class="lang-btn active" onclick="setNoticeLang('en', this)">Eng</button>
+        <button class="lang-btn"        onclick="setNoticeLang('hi', this)">हिन्दी</button>
+      </div>
+    </div>
+    <div class="notice-list">
+
+      <!-- Notice 1: Fee Revision (URGENT) -->
+      <div class="notice-item urgent">
+        <div class="notice-dot red"></div>
+        <div class="notice-content">
+          <h4>
+            <span class="notice-tag urgent-tag">URGENT</span>
+            <span class="n-title-en">OFFICIAL NOTICE: FEE REVISION</span>
+            <span class="n-title-hi" style="display:none;">आधिकारिक सूचना: शुल्क संशोधन</span>
+          </h4>
+          <p class="n-body-en">
+            Due to rising operational costs and upcoming facility enhancements, Library Shift Fees will increase shortly.
+            To lock in current rates and secure your seat, please complete your admission as fast as possible.<br>
+            <strong style="color:var(--danger)">Status: Price hike pending</strong><br>
+            <strong style="color:var(--success)">Admissions: Open now (First-come, first-served)</strong>
+          </p>
+          <p class="n-body-hi" style="display:none;">
+            बढ़ती परिचालन लागत और आगामी सुविधा उन्नयन के कारण, लाइब्रेरी शिफ्ट शुल्क जल्द ही बढ़ाया जाएगा।
+            वर्तमान दरें सुरक्षित करने के लिए कृपया जल्द से जल्द अपना प्रवेश पूरा करें।<br>
+            <strong style="color:var(--danger)">स्थिति: मूल्य वृद्धि लंबित</strong><br>
+            <strong style="color:var(--success)">प्रवेश: अभी खुले हैं (पहले आओ, पहले पाओ)</strong>
+          </p>
+          <div class="notice-date">
+            <span class="n-date-en">Active — Important</span>
+            <span class="n-date-hi" style="display:none;">सक्रिय — महत्वपूर्ण</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice 2: Online Registration -->
+      <div class="notice-item">
+        <div class="notice-dot"></div>
+        <div class="notice-content">
+          <h4>
+            <span class="n-title-en">Online Registration Now Available</span>
+            <span class="n-title-hi" style="display:none;">ऑनलाइन पंजीकरण अब उपलब्ध</span>
+          </h4>
+          <p class="n-body-en">Students can now register online and select their preferred shifts directly from this website.</p>
+          <p class="n-body-hi" style="display:none;">छात्र अब इस वेबसाइट से सीधे ऑनलाइन पंजीकरण कर सकते हैं।</p>
+          <div class="notice-date">
+            <span class="n-date-en">New Update</span>
+            <span class="n-date-hi" style="display:none;">नया अपडेट</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice 3: Silence Policy -->
+      <div class="notice-item">
+        <div class="notice-dot"></div>
+        <div class="notice-content">
+          <h4>
+            <span class="n-title-en">Strict Silence Policy Enforced</span>
+            <span class="n-title-hi" style="display:none;">कड़ी मौन नीति लागू</span>
+          </h4>
+          <p class="n-body-en">Mobile phones on silent mode mandatory. Strict discipline maintained for focused study.</p>
+          <p class="n-body-hi" style="display:none;">मोबाइल फोन साइलेंट मोड पर रखना अनिवार्य है। केंद्रित अध्ययन के लिए कड़ा अनुशासन।</p>
+          <div class="notice-date">
+            <span class="n-date-en">Ongoing</span>
+            <span class="n-date-hi" style="display:none;">जारी</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <h2>Get In <span>Touch</span></h2>
+    <p>We're here to help — reach out anytime</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon-box"><i class="fa-solid fa-phone"></i></div>
+      <h4>Call Us</h4>
+      <a href="tel:+916204627691">+91 6204627691</a>
+      <p style="margin-top:6px">Mon–Sun, 6 AM – 10 PM</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+      <h4>Visit Us</h4>
+      <p>Aarambh Library<br>Itarhi, Buxar, Bihar<br>India</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon-box"><i class="fa-regular fa-clock"></i></div>
+      <h4>Working Hours</h4>
+      <p>6:00 AM – 10:00 PM<br>Open 365 Days<br>No Holidays</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ================================================================
+     EDIT 1 — PW COUPON CODE SECTION
+     Placed after "Get In Touch" section, before footer
+================================================================ -->
+<section class="pw-coupon-section" id="pw-coupon">
+  <div class="pw-coupon-inner">
+
+    <!-- Icon -->
+    <span class="pw-coupon-icon">🎓</span>
+
+    <!-- Heading -->
+    <h2>
+      <span>Physics Wallah (PW)</span><br>
+      Exclusive Coupon Code
+    </h2>
+
+    <!-- Description paragraph — exact text as specified -->
+    <p class="pw-coupon-desc">
+      Please use our <strong>Physics Wallah (PW) Coupon Code</strong> for Getting
+      <strong>Maximum Discount</strong> on All PW online Batches.
+    </p>
+
+    <!-- Highlighted, copyable coupon code box -->
+    <div class="coupon-code-box">
+      <!-- Clicking the code text also triggers copy -->
+      <span class="coupon-code-text" id="couponCodeText"
+            onclick="copyCouponCode()"
+            title="Click to copy">
+        ASHKUM0084
+      </span>
+      <!-- Dedicated copy button -->
+      <button class="coupon-copy-btn" id="couponCopyBtn" onclick="copyCouponCode()">
+        <i class="fa-regular fa-copy"></i> Copy Code
+      </button>
+    </div>
+
+    <p class="pw-note">
+      <i class="fa-solid fa-circle-info"></i>
+      Apply this code at checkout on the Physics Wallah website or app to get your special discount.
+    </p>
+
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+        <div class="logo-text-wrap">
+          <span class="logo-text">AARAMBH LIBRARY</span>
+          <span class="logo-sub">AT ITARHI, BUXAR</span>
+        </div>
+      </div>
+      <p>Your dedicated study space in Itarhi, Buxar, Bihar.<br>Focused. Disciplined. Affordable.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home"><i class="fa-solid fa-house fa-xs"></i>           Home</a></li>
+        <li><a href="#timings-toggle"><i class="fa-regular fa-clock fa-xs"></i> Timings & Shifts</a></li>
+        <li><a href="#" onclick="openAdmission()"><i class="fa-solid fa-graduation-cap fa-xs"></i> Admission</a></li>
+        <li><a href="#notice-toggle"><i class="fa-solid fa-bell fa-xs"></i>   Notices</a></li>
+        <li><a href="#owner"><i class="fa-solid fa-user fa-xs"></i>           About Owner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shifts</h4>
+      <ul>
+        <li><a href="#">Shift A: 6 AM – 10 AM</a></li>
+        <li><a href="#">Shift B: 10 AM – 2 PM</a></li>
+        <li><a href="#">Shift C: 2 PM – 6 PM</a></li>
+        <li><a href="#">Shift D: 6 PM – 10 PM</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+916204627691"><i class="fa-solid fa-phone fa-xs"></i>   6204627691</a></li>
+        <li><a href="https://maps.app.goo.gl/sDqBViRfHE3x5T1g9?g_st=aw" target="_blank">
+            <i class="fa-solid fa-map-pin fa-xs"></i> Get Directions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Footer bottom row -->
+  <div class="footer-bottom">
+    <p>© 2025 Aarambh Library, Itarhi, Buxar, Bihar. All rights reserved.</p>
+
+    <!-- EDIT 3 — Developer credit in BOLD, two lines -->
+    <div class="dev-credit">
+      <span class="dev-label">
+        <i class="fa-solid fa-code" style="color:var(--gold)"></i>
+        Developed By
+      </span>
+      <a class="dev-name" href="tel:+919279165992">Aditya Choudhary</a>
+      <a class="dev-phone" href="tel:+919279165992">
+        <i class="fa-solid fa-phone fa-xs"></i> 9279165992
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FLOATING CALL BUTTON ── -->
+<a class="float-call" href="tel:+916204627691" title="Call: 6204627691">
+  <i class="fa-solid fa-phone"></i>
+</a>
+
+
+<!-- ============================================================
+     JAVASCRIPT — All logic below
+============================================================ -->
+<script>
+
+/* ============================================================
+   EMAILJS CONFIGURATION — LIVE KEYS
+============================================================ */
+const EMAILJS_PUBLIC_KEY       = '2S3zWMP9avBS6sfnN';
+const EMAILJS_SERVICE_ID       = 'service_k2kiaqj';
+const EMAILJS_TEMPLATE_ID      = 'template_hk7ivm8';   // Admin email (full details)
+const EMAILJS_AUTOREPLY_ID     = 'template_z3iskyh';   // Auto reply to student
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
+/* ============================================================
+   GLOBAL FORM STATE
+============================================================ */
+let selectedPurpose = '';          // Stores chosen study purpose string
+let selectedShifts  = new Set();   // Set of selected shift letters e.g. {'A','C'}
+let payMethod       = '';          // 'online' | 'cash'
+let paymentYesNo    = '';          // 'yes' | 'no' — answer to "Payment Done?"
+
+/* ============================================================
+   PRICING MAPS
+============================================================ */
+// Final prices with discounts applied
+const PRICING  = { 0: 0,   1: 250, 2: 450, 3: 650, 4: 850  };
+// Standard prices (before discount)
+const STD_PRC  = { 0: 0,   1: 250, 2: 500, 3: 750, 4: 1000 };
+// Discount amounts
+const DISCOUNT = { 0: 0,   1: 0,   2: 50,  3: 100, 4: 150  };
+
+/* ============================================================
+   QR CODE IMAGE MAP — EDIT 2
+   Maps final price to the correct QR image filename
+============================================================ */
+const QR_IMAGE_MAP = {
+  250:  'QR250.jpg',
+  450:  'QR450.jpg',
+  650:  'QR650.jpg',
+  850:  'QR850.jpg'
+};
+
+/* ============================================================
+   SLIDER FACTORY
+   Creates an auto-advancing slider for any slides/dots/wrap combo
+============================================================ */
+function makeSlider(slidesId, dotsId, wrapId, autoInterval) {
+  let currentIndex = 0;
+  let autoTimer;
+
+  const slidesEl = document.getElementById(slidesId);
+  const dotsEl   = document.getElementById(dotsId);
+  const wrapEl   = document.getElementById(wrapId);
+  const totalSlides = slidesEl.children.length;
+
+  // Create dot indicators
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsEl.appendChild(dot);
+  }
+
+  function goToSlide(index) {
+    currentIndex = (index + totalSlides) % totalSlides;
+    slidesEl.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dotsEl.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  function startAuto() {
+    autoTimer = setInterval(() => goToSlide(currentIndex + 1), autoInterval);
+  }
+  function stopAuto() {
+    clearInterval(autoTimer);
+  }
+
+  // Pause on hover
+  wrapEl.addEventListener('mouseenter', stopAuto);
+  wrapEl.addEventListener('mouseleave', startAuto);
+  startAuto();
+
+  // Return public API
+  return { move: (direction) => goToSlide(currentIndex + direction) };
+}
+
+// Initialise both sliders
+const glimpseSlider = makeSlider('glimpseSlides', 'glimpseDots', 'glimpseWrap', 3200);
+const gallerySlider = makeSlider('gallerySlides', 'galleryDots', 'galleryWrap', 3800);
+
+function moveGlimpse(dir) { glimpseSlider.move(dir); }
+function moveGallery(dir) { gallerySlider.move(dir); }
+
+/* ============================================================
+   THEME TOGGLE (Dark / Light)
+============================================================ */
+let darkMode = true;
+
+function toggleTheme() {
+  darkMode = !darkMode;
+  document.documentElement.setAttribute('data-theme', darkMode ? '' : 'light');
+  document.querySelector('.theme-toggle').innerHTML = darkMode
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
+}
+
+/* ============================================================
+   MOBILE MENU
+============================================================ */
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ============================================================
+   TIMINGS SECTION TOGGLE
+============================================================ */
+function openTimings() {
+  const sec = document.getElementById('timingsSection');
+  sec.classList.add('visible');
+  document.getElementById('viewTimingsBtn').style.display = 'none';
+  // Smooth scroll after short delay so display is applied first
+  setTimeout(() => {
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+}
+
+function closeTimings() {
+  document.getElementById('timingsSection').classList.remove('visible');
+  document.getElementById('viewTimingsBtn').style.display = 'inline-flex';
+}
+
+/* ============================================================
+   ADMISSION OVERLAY — OPEN / CLOSE
+============================================================ */
+function openAdmission() {
+  document.getElementById('admissionPage').classList.add('active');
+  document.body.style.overflow = 'hidden';   // Prevent background scroll
+  document.getElementById('admissionPage').scrollTop = 0;
+}
+
+function closeAdmission() {
+  document.getElementById('admissionPage').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+/* ============================================================
+   NOTICE SECTION TOGGLE
+============================================================ */
+let noticeOpen = false;
+
+function toggleNotice() {
+  noticeOpen = !noticeOpen;
+  document.getElementById('noticeHidden').classList.toggle('visible', noticeOpen);
+  document.getElementById('noticeChevron').className =
+    noticeOpen ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+  if (noticeOpen) {
+    setTimeout(() => {
+      document.getElementById('noticeHidden').scrollIntoView({ behavior: 'smooth' });
+    }, 80);
+  }
+}
+
+/* ============================================================
+   OWNER LANGUAGE TOGGLE
+============================================================ */
+const OWNER_TEXT_EN =
+  "Aarambh Library was founded with a single vision: to provide students in Itarhi and Buxar " +
+  "with a world-class, distraction-free study environment at a price they can afford. " +
+  "Every seat, every shift, and every policy at Aarambh is designed keeping the student's " +
+  "success in mind. We believe that a focused environment is the first step toward achieving " +
+  "your dreams — and we're here to provide exactly that.";
+
+const OWNER_TEXT_HI =
+  "आरंभ लाइब्रेरी की स्थापना एक ही उद्देश्य से की गई थी: इटारही और बक्सर के छात्रों को एक " +
+  "विश्व स्तरीय, ध्यान भटकाव-मुक्त अध्ययन वातावरण प्रदान करना जो वे वहन कर सकें। " +
+  "आरंभ में हर सीट, हर शिफ्ट और हर नीति छात्र की सफलता को ध्यान में रखकर बनाई गई है। " +
+  "हम मानते हैं कि एकाग्र वातावरण आपके सपनों को पूरा करने की पहली सीढ़ी है।";
+
+function setOwnerLang(lang, btn) {
+  document.getElementById('ownerMsgText').textContent =
+    lang === 'hi' ? OWNER_TEXT_HI : OWNER_TEXT_EN;
+  document.querySelectorAll('.lang-toggle-owner .lang-btn')
+    .forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ============================================================
+   NOTICE LANGUAGE TOGGLE
+============================================================ */
+function setNoticeLang(lang, btn) {
+  const isHindi = (lang === 'hi');
+  // Show/hide English elements
+  document.querySelectorAll('.n-title-en, .n-body-en, .n-date-en')
+    .forEach(el => { el.style.display = isHindi ? 'none' : 'inline'; });
+  // Show/hide Hindi elements
+  document.querySelectorAll('.n-title-hi, .n-body-hi, .n-date-hi')
+    .forEach(el => { el.style.display = isHindi ? 'inline' : 'none'; });
+  // Update active button
+  document.querySelectorAll('.lang-toggle-notice .lang-btn')
+    .forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ============================================================
+   FORM: STUDY PURPOSE SELECTION
+============================================================ */
+function selectPurpose(el, purposeValue) {
+  // Deselect all, then select clicked
+  document.querySelectorAll('.purpose-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  selectedPurpose = purposeValue;
+  clearError('purpose');
+}
+
+/* ============================================================
+   FORM: SHIFT SELECTION & PRICE UPDATE
+============================================================ */
+function toggleShift(el, shiftLetter) {
+  if (selectedShifts.has(shiftLetter)) {
+    selectedShifts.delete(shiftLetter);
+    el.classList.remove('selected');
+  } else {
+    selectedShifts.add(shiftLetter);
+    el.classList.add('selected');
+  }
+  updatePriceSummary();
+  clearError('shifts');
+
+  // If online payment is already visible, refresh the QR image
+  if (payMethod === 'online') {
+    refreshQRImage();
+  }
+}
+
+function updatePriceSummary() {
+  const count    = selectedShifts.size;
+  const price    = PRICING[count]  || 0;
+  const standard = STD_PRC[count]  || 0;
+  const discount = DISCOUNT[count] || 0;
+
+  // Update total display
+  document.getElementById('totalPrice').textContent = count > 0 ? `₹${price}` : '₹0';
+
+  // Update selected shifts label
+  const sortedShifts = [...selectedShifts].sort().join(', ');
+  document.getElementById('shiftCount').textContent = count > 0 ? sortedShifts : 'None';
+
+  // Show/hide discount note
+  const discountNoteEl = document.getElementById('discountNote');
+  if (discount > 0) {
+    discountNoteEl.style.display = 'block';
+    discountNoteEl.textContent = `🎉 Special Discount: ₹${discount} off (Standard ₹${standard})`;
+  } else {
+    discountNoteEl.style.display = 'none';
+  }
+}
+
+/* ============================================================
+   EDIT 2 — QR CODE IMAGE UPDATE
+   Called whenever shifts change (if online) or when online is selected
+============================================================ */
+function refreshQRImage() {
+  const count    = selectedShifts.size;
+  const price    = PRICING[count] || 0;
+  const qrBox    = document.getElementById('qrCodeBox');
+  const imgSrc   = QR_IMAGE_MAP[price];
+
+  if (imgSrc && price > 0) {
+    // Replace box contents with the correct QR image
+    qrBox.innerHTML = `
+      <img
+        src="${imgSrc}"
+        alt="QR Code for ₹${price}"
+        style="width:100%; height:100%; object-fit:cover; display:block;"
+        onerror="this.outerHTML='<i class=\\'fa-solid fa-qrcode qr-placeholder-icon\\'></i>'"
+      />
+    `;
+  } else {
+    // No shifts selected — show placeholder
+    qrBox.innerHTML = '<i class="fa-solid fa-qrcode qr-placeholder-icon"></i>';
+  }
+}
+
+/* ============================================================
+   PAYMENT METHOD SELECTION
+============================================================ */
+function selectPayment(method) {
+  payMethod    = method;
+  paymentYesNo = '';   // Reset yes/no answer when payment method changes
+
+  // Toggle button highlight
+  document.getElementById('payOnlineBtn').classList.toggle('selected', method === 'online');
+  document.getElementById('payCashBtn').classList.toggle('selected',   method === 'cash');
+
+  // Hide both panels first
+  const onlineSec = document.getElementById('onlinePaySection');
+  const cashSec   = document.getElementById('cashPaySection');
+  onlineSec.classList.remove('show');
+  cashSec.classList.remove('show');
+  onlineSec.style.display = 'none';
+  cashSec.style.display   = 'none';
+
+  // Reset feedback messages and YES/NO buttons
+  document.getElementById('yesFeedback').classList.remove('show');
+  document.getElementById('noFeedback').classList.remove('show');
+
+  if (method === 'online') {
+    onlineSec.style.display = 'block';
+    onlineSec.classList.add('show');
+    // Load correct QR image based on currently selected shifts (EDIT 2)
+    refreshQRImage();
+  } else if (method === 'cash') {
+    cashSec.style.display = 'block';
+    cashSec.classList.add('show');
+  }
+
+  clearError('payment');
+}
+
+/* ============================================================
+   EDIT 3 — PAYMENT DONE YES / NO HANDLERS
+============================================================ */
+function handlePaymentYes() {
+  paymentYesNo = 'yes';
+  // Show YES message, hide NO message
+  document.getElementById('yesFeedback').classList.add('show');
+  document.getElementById('noFeedback').classList.remove('show');
+}
+
+function handlePaymentNo() {
+  paymentYesNo = 'no';
+  // Show NO message, hide YES message
+  document.getElementById('noFeedback').classList.add('show');
+  document.getElementById('yesFeedback').classList.remove('show');
+}
+
+/* ============================================================
+   FORM VALIDATION HELPERS
+============================================================ */
+function showError(fieldId, message) {
+  const errEl = document.getElementById('err-' + fieldId);
+  const inpEl = document.getElementById(fieldId);
+  if (errEl) { errEl.textContent = message; errEl.classList.add('show'); }
+  if (inpEl) inpEl.classList.add('error');
+}
+
+function clearError(fieldId) {
+  const errEl = document.getElementById('err-' + fieldId);
+  const inpEl = document.getElementById(fieldId);
+  if (errEl) errEl.classList.remove('show');
+  if (inpEl) inpEl.classList.remove('error');
+}
+
+function isValidEmail(emailStr) {
+  // Standard email regex check
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailStr);
+}
+
+function getAadhaarDigitCount(rawValue) {
+  // Strip spaces and non-digits, then count
+  return rawValue.replace(/\s/g, '').replace(/\D/g, '').length;
+}
+
+/* ============================================================
+   MAIN FORM SUBMIT & VALIDATION
+============================================================ */
+function submitForm() {
+  let isValid = true;
+
+  // Clear all previous errors using the correct field IDs
+  const allFields = [
+    'name','father','mother','dob','aadhaar',
+    'mobile','email','gender','address','purpose','shifts','payment'
+  ];
+  allFields.forEach(id => clearError(id));
+
+  // Read field values using the required IDs
+  const fName    = document.getElementById('name').value.trim();
+  const fFather  = document.getElementById('father').value.trim();
+  const fMother  = document.getElementById('mother').value.trim();
+  const fDob     = document.getElementById('dob').value;
+  const fAadhaar = document.getElementById('aadhaar').value.trim();
+  const fMobile  = document.getElementById('mobile').value.trim();
+  const fEmail   = document.getElementById('email').value.trim();
+  const fGender  = document.getElementById('gender').value;
+  const fAddress = document.getElementById('address').value.trim();
+
+  // Validate each field
+  if (!fName)   { showError('name',   'Full name is required.');           isValid = false; }
+  if (!fFather) { showError('father', "Father's name is required.");       isValid = false; }
+  if (!fMother) { showError('mother', "Mother's name is required.");       isValid = false; }
+  if (!fDob)    { showError('dob',    'Date of birth is required.');       isValid = false; }
+
+  // Aadhaar must be exactly 12 digits
+  if (getAadhaarDigitCount(fAadhaar) !== 12) {
+    showError('aadhaar', 'Enter a valid 12-digit Aadhaar number.');
+    isValid = false;
+  }
+
+  // Mobile must be exactly 10 digits
+  if (fMobile.replace(/\D/g, '').length !== 10) {
+    showError('mobile', 'Enter a valid 10-digit mobile number.');
+    isValid = false;
+  }
+
+  // Email must be present and valid format
+  if (!fEmail || !isValidEmail(fEmail)) {
+    showError('email', 'Enter a valid email address.');
+    isValid = false;
+  }
+
+  if (!fGender)  { showError('gender',  'Please select your gender.');    isValid = false; }
+  if (!fAddress) { showError('address', 'Address is required.');          isValid = false; }
+  if (!selectedPurpose)       { showError('purpose', 'Please select your study purpose.');   isValid = false; }
+  if (selectedShifts.size === 0) { showError('shifts', 'Please select at least one shift.'); isValid = false; }
+  if (!payMethod) { showError('payment', 'Please select a payment method.'); isValid = false; }
+
+  if (!isValid) {
+    const firstErr = document.querySelector('.error-msg.show');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // ── All validations passed — build student data object ──
+
+  // Format DOB for display
+  const dobFormatted = fDob
+    ? new Date(fDob).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })
+    : 'Not provided';
+
+  const now       = new Date();
+  const dateStr   = now.toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' });
+  const timeStr   = now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+  const totalAmt  = PRICING[selectedShifts.size] || 0;
+  const shiftsStr = [...selectedShifts].sort().join(', ');
+
+  const studentData = {
+    name:        fName,
+    father:      fFather,
+    mother:      fMother,
+    dob:         dobFormatted,
+    aadhaar:     fAadhaar,
+    mobile:      fMobile,
+    email:       fEmail,
+    gender:      fGender,
+    address:     fAddress,
+    purpose:     selectedPurpose,
+    shifts:      shiftsStr,
+    shiftCount:  selectedShifts.size,
+    amount:      totalAmt,
+    paymentMode: payMethod === 'online' ? 'Online (UPI)' : 'Cash at Library',
+    date:        dateStr,
+    time:        timeStr
+  };
+
+  // Generate PDF and trigger the full sendFormData() pipeline
+  sendFormData(studentData);
+}
+
+/* ============================================================
+   sendFormData() — PUBLIC FUNCTION
+   Collects data, generates PDF, sends via EmailJS,
+   then shows the success page.
+   Can also be called standalone with a pre-built data object.
+============================================================ */
+function sendFormData(studentData) {
+
+  /* ── Step 1: If called without argument, collect data from DOM ── */
+  if (!studentData) {
+    // Collect all fields using the required IDs with safe fallbacks
+    const rawDob = (document.getElementById('dob') || {}).value || '';
+    studentData = {
+      name:        (document.getElementById('name')    || {}).value?.trim()  || 'N/A',
+      father:      (document.getElementById('father')  || {}).value?.trim()  || 'N/A',
+      mother:      (document.getElementById('mother')  || {}).value?.trim()  || 'N/A',
+      dob:         rawDob
+                     ? new Date(rawDob).toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' })
+                     : 'Not provided',
+      aadhaar:     (document.getElementById('aadhaar') || {}).value?.trim()  || 'N/A',
+      mobile:      (document.getElementById('mobile')  || {}).value?.trim()  || 'N/A',
+      email:       (document.getElementById('email')   || {}).value?.trim()  || 'N/A',
+      gender:      (document.getElementById('gender')  || {}).value          || 'N/A',
+      address:     (document.getElementById('address') || {}).value?.trim()  || 'N/A',
+      purpose:     selectedPurpose  || 'N/A',
+      shifts:      [...selectedShifts].sort().join(', ') || 'N/A',
+      shiftCount:  selectedShifts.size,
+      amount:      PRICING[selectedShifts.size] || 0,
+      paymentMode: payMethod === 'online' ? 'Online (UPI)' : 'Cash at Library',
+      date:        new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' }),
+      time:        new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' })
+    };
+  }
+
+  /* ── Step 2: Generate PDF using jsPDF ── */
+  const pdfBase64 = generateStudentPDF(studentData);
+
+  /* ── Step 3: Build ALL student details into a clean plain-text
+        email body. EmailJS free/standard plan does NOT support
+        binary file attachments via API — this approach is 100%
+        reliable and delivers every field directly to your inbox. ── */
+
+  // Build a neatly formatted plain-text body with every field
+  const emailBody =
+    `════════════════════════════════\n` +
+    `       AARAMBH LIBRARY\n` +
+    `  Student Registration Details\n` +
+    `════════════════════════════════\n\n` +
+    `Full Name     : ${studentData.name}\n` +
+    `Father Name   : ${studentData.father}\n` +
+    `Mother Name   : ${studentData.mother}\n` +
+    `Date of Birth : ${studentData.dob}\n` +
+    `Aadhaar No    : ${studentData.aadhaar}\n` +
+    `Mobile        : ${studentData.mobile}\n` +
+    `Email         : ${studentData.email}\n` +
+    `Gender        : ${studentData.gender}\n` +
+    `Address       : ${studentData.address}\n\n` +
+    `────────────────────────────────\n` +
+    `Study Purpose : ${studentData.purpose}\n` +
+    `Shifts        : ${studentData.shifts}\n` +
+    `Amount        : Rs. ${studentData.amount}\n` +
+    `Payment Mode  : ${studentData.paymentMode}\n\n` +
+    `────────────────────────────────\n` +
+    `Submitted On  : ${studentData.date}\n` +
+    `Time          : ${studentData.time}\n\n` +
+    `════════════════════════════════\n` +
+    `Registration Successful!\n` +
+    `Aarambh Library, Itarhi, Buxar, Bihar\n` +
+    `Contact: 6204627691\n` +
+    `════════════════════════════════`;
+
+  const templateParams = {
+    // ── Identity fields (fixes "A message by has been received" blank name bug) ──
+    student_name:    studentData.name    || 'N/A',
+    father_name:     studentData.father  || 'N/A',
+    mother_name:     studentData.mother  || 'N/A',
+    dob:             studentData.dob     || 'N/A',
+    aadhaar:         studentData.aadhaar || 'N/A',
+    mobile:          studentData.mobile  || 'N/A',
+    to_email:        studentData.email   || 'N/A',
+    gender:          studentData.gender  || 'N/A',
+    address:         studentData.address || 'N/A',
+    // ── Admission fields ──
+    study_purpose:   studentData.purpose     || 'N/A',
+    selected_shifts: studentData.shifts      || 'N/A',
+    total_amount:    `Rs. ${studentData.amount}`,
+    payment_mode:    studentData.paymentMode || 'N/A',
+    // ── Submission metadata ──
+    submission_date: studentData.date || 'N/A',
+    submission_time: studentData.time || 'N/A',
+    // ── Email subject (shows student name in subject line) ──
+    subject:         `New Student Registration — ${studentData.name}`,
+    // ── Full formatted body — ALL DATA IS HERE ──
+    message:         emailBody,
+    // ── Also send name separately so template greeting works ──
+    name:            studentData.name || 'Student'
+  };
+
+  /* ── Step 4: Show loading spinner ── */
+  const loadingEl = document.getElementById('loadingOverlay');
+  if (loadingEl) loadingEl.classList.add('active');
+
+  /* ── Step 5: Send admin email + auto-reply to student in parallel ── */
+  const adminEmailPromise = emailjs.send(
+    EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID,
+    templateParams
+  );
+
+  // Auto-reply template params — sent to student's own email
+  const autoReplyParams = {
+    student_name:    studentData.name    || 'Student',
+    to_email:        studentData.email   || '',
+    mobile:          studentData.mobile  || 'N/A',
+    dob:             studentData.dob     || 'N/A',
+    selected_shifts: studentData.shifts  || 'N/A',
+    total_amount:    `Rs. ${studentData.amount}`,
+    payment_mode:    studentData.paymentMode || 'N/A',
+    submission_date: studentData.date    || 'N/A',
+    name:            studentData.name    || 'Student'
+  };
+
+  const autoReplyPromise = emailjs.send(
+    EMAILJS_SERVICE_ID,
+    EMAILJS_AUTOREPLY_ID,
+    autoReplyParams
+  );
+
+  // Wait for both emails to finish (or fail) before proceeding
+  Promise.allSettled([adminEmailPromise, autoReplyPromise])
+    .then(function (results) {
+      // Hide loading spinner
+      if (loadingEl) loadingEl.classList.remove('active');
+
+      const adminResult     = results[0];
+      const autoReplyResult = results[1];
+
+      console.log('Admin email:',     adminResult.status,     adminResult.value  || adminResult.reason);
+      console.log('Auto reply email:', autoReplyResult.status, autoReplyResult.value || autoReplyResult.reason);
+
+      // Always show success page so student data is never lost
+      showSuccessPage(studentData);
+
+      // Update status message based on results
+      const statusEl = document.getElementById('emailStatus');
+      if (statusEl) {
+        if (adminResult.status === 'fulfilled') {
+          statusEl.innerHTML =
+            '<i class="fa-solid fa-circle-check" style="color:#2ecc71"></i> ' +
+            'Registration email sent successfully! ' +
+            (autoReplyResult.status === 'fulfilled'
+              ? 'Confirmation also sent to your email.'
+              : '');
+        } else {
+          statusEl.innerHTML =
+            '<i class="fa-solid fa-triangle-exclamation" style="color:#f0c96b"></i> ' +
+            'Email delivery failed. Please save a screenshot of your details.';
+        }
+      }
+    });
+}
+
+/* ============================================================
+   GENERATE PDF — jsPDF
+   A4 portrait layout with all student fields including DOB
+============================================================ */
+function generateStudentPDF(d) {
+  const { jsPDF } = window.jspdf;
+  const doc    = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pageW  = 210;
+  const margin = 20;
+  const colW   = pageW - (margin * 2);
+
+  // ── HEADER BACKGROUND ──
+  doc.setFillColor(10, 10, 15);
+  doc.rect(0, 0, pageW, 44, 'F');
+
+  // Library name
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(201, 168, 76);
+  doc.text('AARAMBH LIBRARY', pageW / 2, 18, { align: 'center' });
+
+  // Subtitle
+  doc.setFontSize(10);
+  doc.setTextColor(170, 170, 200);
+  doc.text('STUDENT REGISTRATION DETAILS', pageW / 2, 28, { align: 'center' });
+  doc.text('Itarhi, Buxar, Bihar, India',  pageW / 2, 36, { align: 'center' });
+
+  // Gold divider line
+  doc.setDrawColor(201, 168, 76);
+  doc.setLineWidth(0.8);
+  doc.line(margin, 48, pageW - margin, 48);
+
+  // ── BODY ROWS — includes DOB ──
+  const fields = [
+    ['Full Name',         d.name],
+    ["Father's Name",     d.father],
+    ["Mother's Name",     d.mother],
+    ['Date of Birth',     d.dob],           // DOB field in PDF
+    ['Aadhaar Number',    d.aadhaar],
+    ['Mobile Number',     d.mobile],
+    ['Email ID',          d.email],
+    ['Gender',            d.gender],
+    ['Address',           d.address],
+    ['Purpose of Study',  d.purpose],
+    ['Selected Shifts',   d.shifts],
+    ['Monthly Amount',    `Rs. ${d.amount}`],
+    ['Payment Mode',      d.paymentMode],
+    ['Date of Submission',d.date],
+    ['Time',              d.time],
+  ];
+
+  let y = 58;  // Starting Y position for rows
+
+  fields.forEach(([label, value]) => {
+    // Row background
+    doc.setFillColor(245, 245, 250);
+    doc.roundedRect(margin, y - 5, colW, 11, 2, 2, 'F');
+
+    // Label (gold/brown)
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(150, 100, 20);
+    doc.text(label + ':', margin + 3, y + 2);
+
+    // Value (dark)
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(20, 20, 30);
+    doc.text(String(value), margin + 62, y + 2);
+
+    y += 14;
+
+    // Add new page if we're running out of space
+    if (y > 268) {
+      doc.addPage();
+      y = 20;
+    }
+  });
+
+  // ── FOOTER ──
+  doc.setDrawColor(201, 168, 76);
+  doc.line(margin, y + 4, pageW - margin, y + 4);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(40, 140, 70);
+  doc.text('Registration Successful!', pageW / 2, y + 15, { align: 'center' });
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(80, 80, 100);
+  doc.text('Thank you for registering at Aarambh Library.', pageW / 2, y + 23, { align: 'center' });
+  doc.text('We will confirm your seat within 24 hours.',    pageW / 2, y + 30, { align: 'center' });
+  doc.text('For queries, Call: 6204627691',                 pageW / 2, y + 37, { align: 'center' });
+
+  doc.setFontSize(8);
+  doc.setTextColor(140, 100, 20);
+  doc.text('Please take a screenshot or download this page.', pageW / 2, y + 46, { align: 'center' });
+
+  // Return as base64 data URI string (used by EmailJS attachment)
+  return doc.output('datauristring');
+}
+
+/* sendRegistrationEmail() replaced by sendFormData() above */
+
+/* ============================================================
+   SHOW SUCCESS PAGE
+   Injects all student rows and opens the success overlay
+============================================================ */
+function showSuccessPage(studentData) {
+  // Build the rows array — DOB included
+  const rows = [
+    ['Full Name',          studentData.name],
+    ["Father's Name",      studentData.father],
+    ["Mother's Name",      studentData.mother],
+    ['Date of Birth',      studentData.dob],       // DOB in success/info page
+    ['Aadhaar Number',     studentData.aadhaar],
+    ['Mobile Number',      studentData.mobile],
+    ['Email ID',           studentData.email],
+    ['Gender',             studentData.gender],
+    ['Address',            studentData.address],
+    ['Purpose of Study',   studentData.purpose],
+    ['Selected Shifts',    studentData.shifts],
+    ['Monthly Amount',     `₹${studentData.amount}`],
+    ['Payment Mode',       studentData.paymentMode],
+    ['Date of Submission', studentData.date],
+    ['Time',               studentData.time],
+  ];
+
+  // Generate HTML for info card body
+  const rowsHtml = rows.map(([label, value]) => `
+    <div class="info-row">
+      <span class="info-label">${label}</span>
+      <span class="info-value">${value}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('infoCardBody').innerHTML = rowsHtml;
+
+  // Save student data globally so downloadPDF() can access it
+  window.__currentStudentData = studentData;
+
+  // Switch pages
+  document.getElementById('admissionPage').classList.remove('active');
+  document.getElementById('successPage').classList.add('active');
+  document.getElementById('successPage').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+/* ============================================================
+   DOWNLOAD PDF BUTTON (on success page)
+============================================================ */
+function downloadPDF() {
+  if (!window.__currentStudentData) return;
+  const d = window.__currentStudentData;
+
+  const { jsPDF } = window.jspdf;
+  const doc   = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pageW = 210;
+  const margin = 20;
+  const colW  = pageW - (margin * 2);
+
+  // Header
+  doc.setFillColor(10, 10, 15);
+  doc.rect(0, 0, pageW, 44, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(201, 168, 76);
+  doc.text('AARAMBH LIBRARY', pageW / 2, 18, { align: 'center' });
+  doc.setFontSize(10);
+  doc.setTextColor(170, 170, 200);
+  doc.text('STUDENT REGISTRATION DETAILS', pageW / 2, 28, { align: 'center' });
+  doc.text('Itarhi, Buxar, Bihar, India',  pageW / 2, 36, { align: 'center' });
+  doc.setDrawColor(201, 168, 76);
+  doc.setLineWidth(0.8);
+  doc.line(margin, 48, pageW - margin, 48);
+
+  // Body with DOB
+  const fields = [
+    ['Full Name',          d.name],
+    ["Father's Name",      d.father],
+    ["Mother's Name",      d.mother],
+    ['Date of Birth',      d.dob],
+    ['Aadhaar Number',     d.aadhaar],
+    ['Mobile Number',      d.mobile],
+    ['Email ID',           d.email],
+    ['Gender',             d.gender],
+    ['Address',            d.address],
+    ['Purpose of Study',   d.purpose],
+    ['Selected Shifts',    d.shifts],
+    ['Monthly Amount',     `Rs. ${d.amount}`],
+    ['Payment Mode',       d.paymentMode],
+    ['Date of Submission', d.date],
+    ['Time',               d.time],
+  ];
+
+  let y = 58;
+  fields.forEach(([label, value]) => {
+    doc.setFillColor(245, 245, 250);
+    doc.roundedRect(margin, y - 5, colW, 11, 2, 2, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(150, 100, 20);
+    doc.text(label + ':', margin + 3, y + 2);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(20, 20, 30);
+    doc.text(String(value), margin + 62, y + 2);
+    y += 14;
+    if (y > 268) { doc.addPage(); y = 20; }
+  });
+
+  // Footer
+  doc.setDrawColor(201, 168, 76);
+  doc.line(margin, y + 4, pageW - margin, y + 4);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(40, 140, 70);
+  doc.text('Registration Successful!', pageW / 2, y + 15, { align: 'center' });
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(80, 80, 100);
+  doc.text('Thank you for registering at Aarambh Library.', pageW / 2, y + 23, { align: 'center' });
+  doc.text('We will confirm your seat within 24 hours.',    pageW / 2, y + 30, { align: 'center' });
+  doc.text('For queries, Call: 6204627691',                 pageW / 2, y + 37, { align: 'center' });
+  doc.setFontSize(8);
+  doc.setTextColor(140, 100, 20);
+  doc.text('Please take a screenshot or download this page.', pageW / 2, y + 46, { align: 'center' });
+
+  // Download with student's name in filename
+  const safeName = d.name.replace(/\s+/g, '_');
+  doc.save(`Aarambh_Library_${safeName}.pdf`);
+}
+
+/* ============================================================
+   NAVIGATE HOME FROM SUCCESS PAGE
+============================================================ */
+function goHomeFromSuccess() {
+  document.getElementById('successPage').classList.remove('active');
+  document.body.style.overflow = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   AADHAAR INPUT — AUTO FORMAT (XXXX XXXX XXXX)
+============================================================ */
+document.getElementById('aadhaar').addEventListener('input', function () {
+  let digits = this.value.replace(/\D/g, '').substring(0, 12);
+  this.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+});
+
+/* ============================================================
+   EDIT 1 — COPY COUPON CODE FUNCTION
+   Copies "ASHKUM0084" to clipboard, shows toast + button feedback
+============================================================ */
+function copyCouponCode() {
+  const couponText = 'ASHKUM0084';
+
+  // Use the modern Clipboard API (works in all modern browsers)
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(couponText)
+      .then(() => { showCouponCopiedFeedback(); })
+      .catch(() => { fallbackCopyToClipboard(couponText); });
+  } else {
+    // Fallback for older browsers or non-HTTPS
+    fallbackCopyToClipboard(couponText);
+  }
+}
+
+/* Fallback copy using a temporary textarea */
+function fallbackCopyToClipboard(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity  = '0';
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  try {
+    document.execCommand('copy');
+    showCouponCopiedFeedback();
+  } catch (err) {
+    console.warn('Copy failed:', err);
+  }
+  document.body.removeChild(textarea);
+}
+
+/* Visual feedback after successful copy */
+function showCouponCopiedFeedback() {
+  const copyBtn  = document.getElementById('couponCopyBtn');
+  const toastEl  = document.getElementById('toastMsg');
+
+  // Change button appearance temporarily
+  copyBtn.classList.add('copied');
+  copyBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Copied!';
+
+  // Show toast notification
+  toastEl.classList.add('visible');
+
+  // Reset after 2.5 seconds
+  setTimeout(() => {
+    copyBtn.classList.remove('copied');
+    copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy Code';
+    toastEl.classList.remove('visible');
+  }, 2500);
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS — Fade-in on scroll
+============================================================ */
+const scrollObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.animate').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  scrollObserver.observe(el);
+});
+
+/* ============================================================
+   SET DOB MAX DATE — Prevent future dates
+============================================================ */
+(function setDobMaxDate() {
+  const dobInput = document.getElementById('dob');
+  if (dobInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dobInput.setAttribute('max', today);
+  }
+})();
+
+</script>
+</body>
+</html>
